@@ -123,3 +123,40 @@
 @media(max-width:900px){.cs-layout{grid-template-columns:1fr;gap:0}.cs-toc{display:none}}
 @media(max-width:640px){.cs-hero{padding:36px 0 28px}.cs-overview{font-size:17px}.player{margin-bottom:40px;border-radius:4px}.cs-section p{font-size:16px}.figure-zoom{padding:10px}.cs-pager{grid-template-columns:1fr}.cs-pager a[rel=next]{text-align:left}}
 @media(prefers-reduced-motion:reduce){.pcard-link,.card-media img{transition:none}.pcard-link:hover{transform:none}}
+
+/* ===================================================================
+   Page flow: sticky header, hero cue, lead project, contact close
+   =================================================================== */
+.site-header{position:sticky;top:0;z-index:30;background:#f7f6f0eb;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding:16px 0}
+.navlinks a[aria-current="true"]{color:var(--green);border-bottom-color:var(--green)}
+.hero-next{display:inline-flex;gap:8px;align-items:center;margin-top:26px;font-size:14px;font-weight:600;color:var(--green);text-decoration:none}
+.hero-next span{transition:transform .2s}.hero-next:hover span{transform:translateY(3px)}
+
+/* "All" view: one wide lead project, then a 4-up grid */
+.pgrid.is-all{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pgrid.is-all .has-lead{grid-column:1/-1}
+.pgrid.is-all .has-lead .pcard-link{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.pgrid.is-all .has-lead .card-media{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
+.pgrid.is-all .has-lead .pcard-copy{padding:36px 38px;justify-content:center}
+.pgrid.is-all .has-lead h3{font-size:32px;margin:12px 0 14px}
+.pgrid.is-all .has-lead .pcard-summary{font-size:16px}
+.pgrid.is-all .has-lead .chips{margin-top:8px}
+.pgrid.is-all .has-lead .pcard-copy:after{content:'Read the case study →';display:block;margin-top:24px;font-size:14px;font-weight:600;color:var(--green)}
+.pgrid.is-all .pcard:not(.has-lead) h3{font-size:19px}
+.pgrid.is-all .pcard:not(.has-lead) .pcard-copy{padding:18px 18px 20px}
+.pgrid.is-all .pcard:not(.has-lead) .pcard-summary{font-size:13.5px}
+@media(max-width:1100px){.pgrid.is-all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.pgrid.is-all .has-lead .pcard-link{display:flex}.pgrid.is-all .has-lead .card-media{border-right:0;border-bottom:1px solid var(--line)}.pgrid.is-all .has-lead .pcard-copy{padding:22px}.pgrid.is-all .has-lead h3{font-size:24px}}
+@media(max-width:640px){.pgrid.is-all{grid-template-columns:1fr}}
+
+/* contact close */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:end;margin:8px 0 72px;padding:48px;border-radius:10px;background:var(--ink);color:#fff}
+.contact .eyebrow{color:#a9c3b0}
+.contact h2{color:#fff;margin:12px 0 12px;font-size:clamp(30px,3.6vw,44px)}
+.contact p{color:#c9d3d0;margin:0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:13px 18px;border-radius:6px;border:1px solid #ffffff40;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{color:#fff;border-color:#fff;background:#ffffff14}
+.btn-primary{background:#fff;color:var(--ink);border-color:#fff}.btn-primary:hover{background:#e9ede3;color:var(--ink)}
+.contact a:focus-visible{outline-color:#fff}
+@media(max-width:800px){.contact{grid-template-columns:1fr;padding:32px 26px;gap:26px}}

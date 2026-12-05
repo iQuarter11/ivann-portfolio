@@ -59,7 +59,7 @@
     var chips = el("ul", { class: "chips", "aria-label": "Disciplines and tools" },
       p.disciplines.concat(p.tools || []).slice(0, 5).map(function (s) { return el("li", { text: s }); }));
 
-    return el("article", { class: "pcard", "data-category": p.category }, [
+    return el("article", { class: "pcard" + (p.lead ? " has-lead" : ""), "data-category": p.category }, [
       el("a", { class: "pcard-link", href: pageUrl(p) }, [
         media,
         el("div", { class: "pcard-copy" }, [
@@ -92,6 +92,7 @@
       Array.prototype.forEach.call(filters.children, function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === id));
       });
+      grid.classList.toggle("is-all", id === "all");
       status.textContent = shown + " project" + (shown === 1 ? "" : "s") + " shown";
     }
 
@@ -276,7 +277,25 @@
     }
   }
 
+  /* ------------------------------------------------------------ nav: highlight current section */
+  function trackSections() {
+    var links = {};
+    Array.prototype.forEach.call(document.querySelectorAll('.navlinks a[href*="#"]'), function (a) {
+      links[a.getAttribute("href").split("#")[1]] = a;
+    });
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting || !links[e.target.id]) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+        links[e.target.id].setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function (id) { var t = document.getElementById(id); if (t) io.observe(t); });
+  }
+
   /* ------------------------------------------------------------ boot */
+  if (document.getElementById("intro")) trackSections();
   var lib = document.getElementById("project-library");
   if (lib) renderLibrary(lib);
   var cs = document.getElementById("case-study");

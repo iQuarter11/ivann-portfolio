@@ -33,6 +33,7 @@ window.PORTFOLIO = {
       timeline: "Fall 2026",
       category: "process",
       featured: true,
+      lead: true,
       role: "Process design team member (team of four); led heat recovery and the DMC recycle",
       disciplines: ["Process design", "Techno-economic analysis", "Heat integration"],
       tools: ["CHEMCAD", "Equipment sizing & costing"],
@@ -613,117 +614,6 @@ window.PORTFOLIO = {
       ],
       skills: ["Team leadership", "Sensor design", "Polymer chemistry", "Test-method development"],
       links: []
-    },
-
-    /* ------------------------------------------------------------------ */
-    {
-      id: 10,
-      slug: "neurophysiology",
-      page: "projects/neurophysiology.html",
-      title: "Imaging Neural Signals",
-      organization: "BIONB 4910 · Cornell University",
-      timeline: "Spring 2025",
-      category: "biomedical",
-      featured: false,
-      role: "Course project",
-      disciplines: ["Neuroscience", "Fluorescence microscopy", "Image analysis"],
-      tools: ["ImageJ", "Pylon"],
-      summary:
-        "Using fluorescence microscopy and ImageJ to examine neural activity in Drosophila larvae.",
-      thumbnail: "assets/neurophysiology-figure.jpg",
-      thumbnailAlt: "Fluorescence micrograph of a Drosophila larval neural preparation",
-      video: { id: null, duration: null, status: "no recording yet" },
-      overview:
-        "How can fluorescence microscopy reveal specific neural structures and changes in activity? This course paper examines ion transport and synaptic signaling in transgenic Drosophila larvae.",
-      sections: [
-        {
-          heading: "Imaging and analysis",
-          blocks: [
-            "The work uses GFP-based labeling and calcium-sensitive fluorescence to examine neural preparations under baseline, stimulated and elevated-potassium conditions. Images captured with a CMOS camera and Pylon software were quantified in ImageJ.",
-            {
-              figure: {
-                src: "assets/neurophysiology-figure.jpg",
-                alt: "Fluorescence micrograph of a Drosophila larval neural preparation",
-                caption: "Fluorescence imaging of a larval neural preparation.",
-                credit: "Course paper"
-              }
-            }
-          ]
-        },
-        {
-          heading: "What I explored",
-          blocks: [
-            "The analysis connects fluorescence changes with neural excitability and signaling, then weighs optical imaging against electrophysiological recording, including photobleaching, temporal resolution and imaging depth.",
-            "Transgenic preparations were provided by Dr. David Deitcher; dissections were performed by Dr. Bruce Johnson and the BIONB 4910 teaching staff."
-          ]
-        }
-      ],
-      skills: ["Fluorescence imaging", "Quantitative image analysis", "Scientific writing"],
-      links: [{ label: "Read the course paper", href: "assets/neurophysiology-report.pdf" }]
-    },
-
-    /* ---------------- More coursework (listed below the grid) ---------- */
-    {
-      id: 11,
-      slug: "thermal-battery",
-      page: "projects/thermal-battery.html",
-      title: "Olin Hall Thermal Battery",
-      organization: "CHEME 3240 · Cornell University",
-      timeline: "",
-      category: "process",
-      archive: true,
-      role: "Team project",
-      disciplines: ["Energy systems", "Thermal storage"],
-      tools: [],
-      summary: "Designing a phase change storage system to recover steam waste heat for building heating.",
-      thumbnail: "assets/thermal-battery-figure.jpg",
-      thumbnailAlt: "Thermal battery design figure",
-      thumbnailFit: "contain",
-      video: { id: null },
-      overview: "Our team proposed a thermal battery to recover waste heat from Olin Hall's steam distribution exhaust and release it when heating is needed.",
-      sections: [
-        {
-          heading: "The approach",
-          blocks: [
-            "Heat exchanger experiments informed a design using a phase change material and two concentric copper coils. The report evaluates heat transfer, storage capacity, cost and potential emissions reductions.",
-            { figure: { src: "assets/thermal-battery-figure.jpg", alt: "Thermal battery design figure", caption: "Thermal battery design.", credit: "Team report" } },
-            "A proposed engineering design supported by calculations and experimental analysis; the system has not been presented as an installed facility."
-          ]
-        }
-      ],
-      skills: [],
-      links: [{ label: "Read the team report", href: "assets/thermal-battery-report.pdf" }]
-    },
-    {
-      id: 12,
-      slug: "photys",
-      page: "projects/photys.html",
-      title: "Biotechnology Strategy",
-      organization: "CHEM 2880 · Cornell University",
-      timeline: "",
-      category: "biomedical",
-      archive: true,
-      role: "Team analysis",
-      disciplines: ["Biotechnology", "Strategy & analysis"],
-      tools: [],
-      summary: "Evaluating an emerging therapeutic platform through its science, commercial potential and development risks.",
-      thumbnail: "assets/photys-figure.jpg",
-      thumbnailAlt: "Figure from the biotechnology strategy report",
-      thumbnailFit: "contain",
-      video: { id: null },
-      overview: "Our student team evaluated an emerging biotechnology platform, examining how proximity-induced phosphorylation could translate from molecular research into therapeutic applications.",
-      sections: [
-        {
-          heading: "The approach",
-          blocks: [
-            "The report examines the underlying science, differentiation, potential applications, competition, manufacturing considerations and risks to form an academic investment recommendation.",
-            { figure: { src: "assets/photys-figure.jpg", alt: "Figure from the biotechnology strategy report", caption: "From the team report.", credit: "Team report" } },
-            "A course project reflecting the research and assumptions at the time of writing."
-          ]
-        }
-      ],
-      skills: [],
-      links: [{ label: "Read the team report", href: "assets/photys-report.pdf" }]
     }
   ]
 };
